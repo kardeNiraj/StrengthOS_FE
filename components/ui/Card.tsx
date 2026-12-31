@@ -1,7 +1,7 @@
 import type { HTMLAttributes, ReactNode } from "react";
 
 export type CardVariant = "elevated" | "action" | "interactive";
-export type BadgeTone = "secondary" | "primary" | "tertiary" | "neutral";
+export type BadgeTone = "secondary" | "primary" | "tertiary" | "neutral" | "error";
 
 export interface CardProps extends HTMLAttributes<HTMLElement> {
   variant?: CardVariant;
@@ -10,10 +10,16 @@ export interface CardProps extends HTMLAttributes<HTMLElement> {
 }
 
 const BADGE_TONES: Record<BadgeTone, string> = {
-  secondary: "bg-light-secondary-container text-light-on-secondary-container",
-  primary: "bg-light-primary-container text-light-on-primary-container",
-  tertiary: "bg-tertiary-95 text-light-tertiary border border-light-tertiary-container",
-  neutral: "bg-light-surface-container-low text-light-on-surface-variant",
+  secondary:
+    "bg-light-secondary-container text-light-on-secondary-container dark:bg-dark-secondary-container dark:text-dark-on-secondary-container",
+  primary:
+    "bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container",
+  tertiary:
+    "bg-tertiary-95 text-light-tertiary border border-light-tertiary-container dark:bg-dark-tertiary-container dark:text-dark-on-tertiary-container dark:border-transparent",
+  neutral:
+    "bg-light-surface-container-low text-light-on-surface-variant dark:bg-dark-surface-container-low dark:text-dark-on-surface-variant",
+  error:
+    "bg-light-error-container text-light-on-error-container dark:bg-dark-error-container dark:text-dark-on-error-container",
 };
 
 /** PulseLift content card supporting elevated, action, and interactive variants. */
@@ -26,11 +32,11 @@ export function Card({
 }: CardProps) {
   const surface = glass
     ? "ios-card"
-    : "bg-light-surface-container-lowest border border-light-outline-variant/40 shadow-sm";
+    : "bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant/40 dark:border-dark-outline-variant/50 shadow-sm";
   const gap = variant === "action" ? "gap-gutter-md" : variant === "interactive" ? "gap-gutter-xs" : "gap-gutter-sm";
   const interactive =
     variant === "interactive"
-      ? "transition-all duration-[140ms] ease-[var(--ease-state-change)] hover:border-light-primary active:scale-[0.99] cursor-pointer"
+      ? "transition-[transform,background-color,border-color] duration-[140ms] ease-[var(--ease-state-change)] hover:border-light-primary active:scale-[0.99] cursor-pointer"
       : "";
 
   return (
@@ -55,7 +61,7 @@ export function CardBadge({
 }) {
   return (
     <span
-      className={`font-label text-label-sm px-2.5 py-1 rounded-full tabular-nums ${BADGE_TONES[tone]} ${className}`.trim()}
+      className={`inline-flex items-center whitespace-nowrap shrink-0 font-label text-label-sm px-2.5 py-1 rounded-full tabular-nums ${BADGE_TONES[tone]} ${className}`.trim()}
     >
       {children}
     </span>
@@ -72,7 +78,7 @@ export function CardFooter({
 }) {
   return (
     <footer
-      className={`flex items-center justify-end gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant/30 ${className}`.trim()}
+      className={`flex items-center justify-end gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant/30 dark:border-dark-outline-variant/40 ${className}`.trim()}
     >
       {children}
     </footer>

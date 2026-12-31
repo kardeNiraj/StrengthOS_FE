@@ -23,13 +23,14 @@ export function Chip({
   ...props
 }: ChipProps) {
   let appearance =
-    "bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant/60 hover:bg-light-surface-container-low";
+    "bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low";
 
   if (variant === "filter" && selected) {
-    appearance = "bg-light-primary text-light-on-primary border border-transparent";
+    appearance =
+      "bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary border border-transparent";
   } else if (variant === "highlight") {
     appearance =
-      "bg-tertiary-95 text-light-tertiary border border-light-tertiary-container hover:bg-tertiary-90";
+      "bg-tertiary-95 dark:bg-dark-tertiary-container text-light-tertiary dark:text-dark-on-tertiary-container border border-light-tertiary-container dark:border-transparent hover:bg-tertiary-90";
   }
 
   return (

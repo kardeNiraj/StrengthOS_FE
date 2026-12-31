@@ -16,4 +16,20 @@ export {
   type FloatingTabBarProps,
   type TabItem,
 } from "./FloatingTabBar";
+export {
+  SegmentedTabs,
+  type SegmentedTabsProps,
+  type SegmentedTabOption,
+} from "./SegmentedTabs";
 export { StickyHeader, type StickyHeaderProps } from "./StickyHeader";
+export { PulseShell, type PulseShellProps } from "./PulseShell";
+export { TrendChart, type TrendChartProps } from "./TrendChart";
+export { Icon, type IconName, type IconProps } from "./Icon";
+export { BottomSheet, type BottomSheetProps } from "./BottomSheet";
+export { BoneyardProvider } from "./BoneyardProvider";
+export { PulseSkeleton, type PulseSkeletonProps } from "./PulseSkeleton";
+export {
+  HoldConfirmButton,
+  type HoldConfirmButtonProps,
+} from "./HoldConfirmButton";
+export { ThemeSync } from "./ThemeSync";

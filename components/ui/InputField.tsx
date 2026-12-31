@@ -19,16 +19,18 @@ export function InputField({
 }: InputFieldProps) {
   const isSearch = variant === "search";
   const inputClasses = isSearch
-    ? "w-full rounded-full bg-light-surface-container-lowest border border-light-outline-variant pl-10 pr-4 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/20"
-    : "w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-3.5 py-2.5 font-mono text-mono-md tabular-nums text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/20";
+    ? "w-full rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant pl-10 pr-4 py-2.5 font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant/60 dark:placeholder:text-dark-on-surface-variant/60 focus:outline-none focus:border-light-primary dark:focus:border-dark-primary focus:ring-2 focus:ring-light-primary/20"
+    : "w-full rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant px-3.5 py-2.5 font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant/60 dark:placeholder:text-dark-on-surface-variant/60 focus:outline-none focus:border-light-primary dark:focus:border-dark-primary focus:ring-2 focus:ring-light-primary/20";
 
   return (
     <label className="flex flex-col gap-1.5 w-full">
-      <span className="font-label text-label-sm text-light-on-surface">{label}</span>
+      <span className="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
+        {label}
+      </span>
       <div className="relative flex items-center">
         {icon && (
           <span
-            className="absolute left-3 text-light-on-surface-variant pointer-events-none flex items-center"
+            className="absolute left-3 text-light-on-surface-variant dark:text-dark-on-surface-variant pointer-events-none flex items-center"
             aria-hidden="true"
           >
             {icon}
@@ -44,7 +46,7 @@ export function InputField({
       {hint && (
         <span
           id={id ? `${id}-hint` : undefined}
-          className="font-body text-body-sm text-light-on-surface-variant"
+          className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
         >
           {hint}
         </span>
