@@ -1,4 +1,4 @@
-import { getStoredAuthToken, getStoredUserId } from "./user";
+import { clearStoredUserId, getStoredAuthToken, getStoredUserId } from "./user";
 
 export const API_BASE =
   process.env.NEXT_PUBLIC_API_URL?.trim().replace(/\/+$/, "") ||
@@ -18,6 +18,19 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     cache: "no-store",
   });
   if (!res.ok) {
+    if (
+      res.status === 401 &&
+      !path.startsWith("/auth/login") &&
+      !path.startsWith("/auth/register")
+    ) {
+      clearStoredUserId();
+      if (
+        typeof window !== "undefined" &&
+        !window.location.pathname.startsWith("/onboarding")
+      ) {
+        window.location.replace("/onboarding?mode=login");
+      }
+    }
     const errBody = (await res.json().catch(() => null)) as {
       message?: string | string[];
     } | null;
