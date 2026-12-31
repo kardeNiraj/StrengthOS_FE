@@ -13,7 +13,7 @@ import {
   SegmentedTabs,
   StickyHeader,
 } from "@/components/ui";
-import { api, type BiologicalSex } from "@/lib/api";
+import { API_BASE, api, type BiologicalSex } from "@/lib/api";
 import { gsap, prefersReducedMotion } from "@/lib/motion";
 import { setStoredUserId } from "@/lib/user";
 
@@ -82,7 +82,7 @@ export default function OnboardingPage() {
       });
       router.replace("/");
     } catch {
-      setError("Cannot reach backend on http://localhost:3001. Start it with: cd backend && pnpm start:dev");
+      setError(`Cannot reach backend at ${API_BASE}.`);
     } finally {
       setSaving(false);
     }

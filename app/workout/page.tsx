@@ -14,6 +14,7 @@ import {
   PulseShell,
 } from "@/components/ui";
 import {
+  API_BASE,
   api,
   type ExerciseSummaryDto,
   type WorkoutExerciseLog,
@@ -191,7 +192,7 @@ export default function WorkoutSessionPage() {
         `Saved "${saved.title}" · ${saved.totalVolumeKg.toLocaleString()} kg volume`,
       );
     } catch {
-      setSavedBanner("Could not reach backend on port 3001.");
+      setSavedBanner(`Could not reach backend at ${API_BASE}.`);
     } finally {
       setSaving(false);
     }

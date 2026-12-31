@@ -12,7 +12,7 @@ import {
   PulseSkeleton,
   TrendChart,
 } from "@/components/ui";
-import { api, type BodyWeightResponse, type WorkoutsResponse } from "@/lib/api";
+import { API_BASE, api, type BodyWeightResponse, type WorkoutsResponse } from "@/lib/api";
 import { formatWeight, getWeightUnit } from "@/lib/units";
 import { clearStoredUserId, getStoredUserId } from "@/lib/user";
 
@@ -46,7 +46,7 @@ export default function DashboardPage() {
           router.replace("/onboarding");
           return;
         }
-        setError("Start backend on port 3001 to load live data.");
+        setError(`Could not reach backend at ${API_BASE}.`);
       })
       .finally(() => setLoading(false));
   }, [router]);

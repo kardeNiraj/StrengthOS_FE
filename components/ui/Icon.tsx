@@ -21,7 +21,9 @@ export type IconName =
   | "menu"
   | "user"
   | "settings"
-  | "info";
+  | "info"
+  | "smartphone"
+  | "copy";
 
 export interface IconProps extends Omit<SVGProps<SVGSVGElement>, "name"> {
   name: IconName;
@@ -209,6 +211,20 @@ export function Icon({
           <circle cx="12" cy="12" r="9" />
           <path d="M12 16v-4" />
           <path d="M12 8h.01" />
+        </svg>
+      );
+    case "smartphone":
+      return (
+        <svg {...common}>
+          <rect x="7" y="2.5" width="10" height="19" rx="2.5" />
+          <path d="M11 18.5h2" />
+        </svg>
+      );
+    case "copy":
+      return (
+        <svg {...common}>
+          <rect x="9" y="9" width="11" height="11" rx="2" />
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
         </svg>
       );
   }

@@ -33,3 +33,8 @@ export {
   type HoldConfirmButtonProps,
 } from "./HoldConfirmButton";
 export { ThemeSync } from "./ThemeSync";
+export {
+  MobileViewportGate,
+  MOBILE_MAX_WIDTH,
+  type MobileViewportGateProps,
+} from "./MobileViewportGate";

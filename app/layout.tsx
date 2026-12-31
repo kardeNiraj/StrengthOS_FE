@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
-import { BoneyardProvider, FloatingTabBar, ThemeSync } from "@/components/ui";
+import {
+  BoneyardProvider,
+  FloatingTabBar,
+  MobileViewportGate,
+  ThemeSync,
+} from "@/components/ui";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -17,8 +22,10 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface antialiased">
         <ThemeSync />
         <BoneyardProvider />
-        {children}
-        <FloatingTabBar />
+        <MobileViewportGate>
+          {children}
+          <FloatingTabBar />
+        </MobileViewportGate>
       </body>
     </html>
   );
