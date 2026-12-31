@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Source_Code_Pro } from "next/font/google";
+import { BoneyardProvider, FloatingTabBar, ThemeSync } from "@/components/ui";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -29,8 +30,11 @@ export default function RootLayout({
       lang="en"
       className={`${plusJakartaSans.variable} ${sourceCodePro.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-light-surface text-light-on-surface antialiased">
+      <body className="min-h-full flex flex-col bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface antialiased">
+        <ThemeSync />
+        <BoneyardProvider />
         {children}
+        <FloatingTabBar />
       </body>
     </html>
   );

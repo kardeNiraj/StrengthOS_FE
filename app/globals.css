@@ -1,10 +1,16 @@
-@import url("https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap");
 @import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   --background: #F5F7FA;
   --foreground: #0F172A;
   --font-sf-stack: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", var(--font-plus-jakarta), sans-serif;
+}
+
+.dark {
+  --background: #090D16;
+  --foreground: #F1F5F9;
 }
 
 @theme inline {
@@ -139,8 +145,8 @@
 html,
 body {
   font-family: var(--font-sf-stack);
-  background: var(--color-light-surface);
-  color: var(--color-light-on-surface);
+  background: var(--background);
+  color: var(--foreground);
 }
 
 /* PulseLift Typography Scale */
@@ -237,11 +243,19 @@ body {
 
 /* Liquid Glass Materials */
 .liquid-glass {
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.64) 100%);
-  backdrop-filter: blur(24px) saturate(190%);
-  -webkit-backdrop-filter: blur(24px) saturate(190%);
-  border: 1px solid rgba(255, 255, 255, 0.82);
-  box-shadow: 0 10px 30px -6px rgba(15, 23, 42, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.92) 0%, rgba(248, 250, 252, 0.86) 100%);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 10px 30px -6px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.98);
+}
+
+.liquid-glass-sheet {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(32px) saturate(190%);
+  -webkit-backdrop-filter: blur(32px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 -10px 36px -6px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.98);
 }
 
 .liquid-glass-pill {
@@ -252,9 +266,18 @@ body {
   box-shadow: 0 4px 14px -2px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
+.liquid-glass-tab-pill {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(219, 234, 254, 0.75) 100%);
+  backdrop-filter: blur(16px) saturate(190%);
+  -webkit-backdrop-filter: blur(16px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 4px 14px -2px rgba(0, 76, 225, 0.14), inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
 .liquid-glass-blue {
   background: linear-gradient(180deg, #1E6BFF 0%, #004CE1 100%);
-  box-shadow: 0 8px 20px -4px rgba(0, 76, 225, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 8px 20px -4px rgba(0, 76, 225, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.42);
 }
 
 .ios-card {
@@ -263,6 +286,36 @@ body {
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(226, 232, 240, 0.85);
   box-shadow: 0 2px 14px -2px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+html.dark .liquid-glass {
+  background: linear-gradient(155deg, rgba(30, 41, 59, 0.82) 0%, rgba(15, 23, 42, 0.72) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 32px -6px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+html.dark .liquid-glass-pill {
+  background: linear-gradient(180deg, rgba(51, 65, 85, 0.78) 0%, rgba(30, 41, 59, 0.68) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 4px 14px -2px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+html.dark .liquid-glass-tab-pill {
+  background: linear-gradient(180deg, rgba(51, 65, 85, 0.92) 0%, rgba(30, 58, 138, 0.72) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 4px 14px -2px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+html.dark .liquid-glass-sheet {
+  background: rgba(20, 27, 41, 0.94);
+  border: 1px solid rgba(51, 65, 85, 0.85);
+  box-shadow: 0 -10px 36px -6px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+html.dark .ios-card {
+  background: rgba(20, 27, 41, 0.84);
+  border: 1px solid rgba(51, 65, 85, 0.75);
+  box-shadow: 0 4px 16px -2px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .material-symbols-outlined {
@@ -275,6 +328,20 @@ body {
   white-space: nowrap;
   direction: ltr;
   vertical-align: middle;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.rail-fade-right {
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 28px), transparent 100%);
+  mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 28px), transparent 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {

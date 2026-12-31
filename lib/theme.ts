@@ -61,8 +61,71 @@ export const pulseLiftMotion = {
   },
 } as const;
 
-/** Triggers subtle 8ms haptic feedback on supported mobile devices. */
+const HAPTICS_KEY = "strengthos:haptics";
+const REST_TIMER_KEY = "strengthos:restSeconds";
+const OVERLOAD_KEY = "strengthos:overload";
+const THEME_KEY = "strengthos:theme";
+
+export type ThemeMode = "light" | "dark" | "system";
+
+export function getThemeMode(): ThemeMode {
+  if (typeof window === "undefined") return "light";
+  const stored = window.localStorage.getItem(THEME_KEY);
+  return stored === "dark" || stored === "system" ? stored : "light";
+}
+
+export function applyTheme(mode: ThemeMode): void {
+  if (typeof document === "undefined") return;
+  const root = document.documentElement;
+  const prefersDark =
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const isDark = mode === "dark" || (mode === "system" && prefersDark);
+  root.classList.toggle("dark", isDark);
+}
+
+export function setThemeMode(mode: ThemeMode): void {
+  if (typeof window !== "undefined") {
+    window.localStorage.setItem(THEME_KEY, mode);
+  }
+  applyTheme(mode);
+}
+
+export function getOverloadEnabled(): boolean {
+  if (typeof window === "undefined") return true;
+  return window.localStorage.getItem(OVERLOAD_KEY) !== "false";
+}
+
+export function setOverloadEnabled(enabled: boolean): void {
+  if (typeof window === "undefined") return;
+  window.localStorage.setItem(OVERLOAD_KEY, enabled ? "true" : "false");
+}
+
+export function getHapticsEnabled(): boolean {
+  if (typeof window === "undefined") return true;
+  return window.localStorage.getItem(HAPTICS_KEY) !== "false";
+}
+
+export function setHapticsEnabled(enabled: boolean): void {
+  if (typeof window === "undefined") return;
+  window.localStorage.setItem(HAPTICS_KEY, enabled ? "true" : "false");
+}
+
+export function getRestTimerSeconds(): number {
+  if (typeof window === "undefined") return 90;
+  const raw = Number(window.localStorage.getItem(REST_TIMER_KEY));
+  return raw === 60 || raw === 90 || raw === 120 ? raw : 90;
+}
+
+export function setRestTimerSeconds(seconds: 60 | 90 | 120): void {
+  if (typeof window === "undefined") return;
+  window.localStorage.setItem(REST_TIMER_KEY, String(seconds));
+}
+
+/** Triggers subtle 8ms haptic feedback on supported mobile devices when enabled. */
 export function triggerHaptic(durationMs = 8): void {
+  if (!getHapticsEnabled()) return;
   if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
     navigator.vibrate(durationMs);
   }
