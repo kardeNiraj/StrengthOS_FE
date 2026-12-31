@@ -80,6 +80,11 @@ export default function ProfileSettingsPage() {
     }
   }
 
+  function handleSignOut() {
+    clearStoredUserId();
+    router.replace("/onboarding?mode=login");
+  }
+
   async function handleReset() {
     const userId = getStoredUserId();
     if (userId) {
@@ -112,6 +117,7 @@ export default function ProfileSettingsPage() {
                 {displayName.trim() || "Athlete"}
               </h2>
               <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                {data?.profile.email ? `${data.profile.email} · ` : ""}
                 {goal} · {weeklyTarget} days/wk
               </p>
             </div>
@@ -223,15 +229,24 @@ export default function ProfileSettingsPage() {
           Account Lifecycle
         </h2>
         <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-          Switch or clear your current profile and start fresh via onboarding
+          Sign out to switch accounts on this device, or reset your profile permanently
         </p>
-        <Button
-          variant="secondary"
-          className="w-full text-light-error dark:text-dark-error"
-          onClick={() => setResetOpen(true)}
-        >
-          Reset / Switch Profile
-        </Button>
+        <div className="flex flex-col gap-gutter-sm">
+          <Button
+            variant="secondary"
+            className="w-full"
+            onClick={handleSignOut}
+          >
+            Sign Out
+          </Button>
+          <Button
+            variant="secondary"
+            className="w-full text-light-error dark:text-dark-error"
+            onClick={() => setResetOpen(true)}
+          >
+            Reset / Delete Profile
+          </Button>
+        </div>
       </Card>
 
       <BottomSheet

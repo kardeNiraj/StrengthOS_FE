@@ -1,21 +1,30 @@
-import { getStoredUserId } from "./user";
+import { getStoredAuthToken, getStoredUserId } from "./user";
 
-const API_BASE =
-  process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") ?? "http://localhost:3001";
+export const API_BASE =
+  process.env.NEXT_PUBLIC_API_URL?.trim().replace(/\/+$/, "") ||
+  "http://localhost:3001";
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const userId = getStoredUserId();
+  const token = getStoredAuthToken();
   const res = await fetch(`${API_BASE}${path}`, {
     ...init,
     headers: {
       "Content-Type": "application/json",
       ...(userId ? { "x-user-id": userId } : {}),
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...init?.headers,
     },
     cache: "no-store",
   });
   if (!res.ok) {
-    throw new Error(`API ${res.status}: ${res.statusText}`);
+    const errBody = (await res.json().catch(() => null)) as {
+      message?: string | string[];
+    } | null;
+    const msg = Array.isArray(errBody?.message)
+      ? errBody.message.join(", ")
+      : errBody?.message;
+    throw new Error(msg || `API ${res.status}: ${res.statusText}`);
   }
   return (await res.json()) as T;
 }
@@ -87,6 +96,7 @@ export type BiologicalSex = "male" | "female" | "other";
 
 export interface BodyProfile {
   id?: string;
+  email?: string;
   displayName: string;
   heightCm: number;
   age: number;
@@ -94,6 +104,11 @@ export interface BodyProfile {
   goal: string;
   weeklyTarget: number;
   onboarded: boolean;
+}
+
+export interface AuthResponse {
+  token: string;
+  user: BodyProfile & { id: string };
 }
 
 export interface BodyWeightEntry {
@@ -145,6 +160,29 @@ export interface ProgressOverviewResponse {
 }
 
 export const api = {
+  register: (payload: {
+    email: string;
+    password: string;
+    displayName: string;
+    heightCm: number;
+    age: number;
+    sex: BiologicalSex;
+    goal?: string;
+    weeklyTarget?: number;
+  }) =>
+    request<AuthResponse>("/auth/register", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+
+  login: (payload: { email: string; password: string }) =>
+    request<AuthResponse>("/auth/login", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+
+  me: () => request<{ user: BodyProfile & { id: string } }>("/auth/me"),
+
   createUser: (payload: {
     displayName: string;
     heightCm: number;
