@@ -1,0 +1,54 @@
+import type { InputHTMLAttributes, ReactNode } from "react";
+
+export interface InputFieldProps extends InputHTMLAttributes<HTMLInputElement> {
+  label: string;
+  hint?: string;
+  icon?: ReactNode;
+  variant?: "text" | "search";
+}
+
+/** PulseLift form input supporting numeric/mono inputs and pill search fields. */
+export function InputField({
+  label,
+  hint,
+  icon,
+  variant = "text",
+  id,
+  className = "",
+  ...props
+}: InputFieldProps) {
+  const isSearch = variant === "search";
+  const inputClasses = isSearch
+    ? "w-full rounded-full bg-light-surface-container-lowest border border-light-outline-variant pl-10 pr-4 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/20"
+    : "w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-3.5 py-2.5 font-mono text-mono-md tabular-nums text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/20";
+
+  return (
+    <label className="flex flex-col gap-1.5 w-full">
+      <span className="font-label text-label-sm text-light-on-surface">{label}</span>
+      <div className="relative flex items-center">
+        {icon && (
+          <span
+            className="absolute left-3 text-light-on-surface-variant pointer-events-none flex items-center"
+            aria-hidden="true"
+          >
+            {icon}
+          </span>
+        )}
+        <input
+          id={id}
+          aria-describedby={hint && id ? `${id}-hint` : undefined}
+          className={`${inputClasses} ${className}`.trim()}
+          {...props}
+        />
+      </div>
+      {hint && (
+        <span
+          id={id ? `${id}-hint` : undefined}
+          className="font-body text-body-sm text-light-on-surface-variant"
+        >
+          {hint}
+        </span>
+      )}
+    </label>
+  );
+}
