@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Code+Pro:wght@500;600&display=swap");
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -5,6 +6,8 @@
 :root {
   --background: #F5F7FA;
   --foreground: #0F172A;
+  --font-plus-jakarta: "Plus Jakarta Sans";
+  --font-source-code-pro: "Source Code Pro";
   --font-sf-stack: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", var(--font-plus-jakarta), sans-serif;
 }
 
