@@ -37,7 +37,7 @@ export function Chip({
     <button
       type={type}
       aria-pressed={variant === "filter" ? selected : undefined}
-      className={`inline-flex items-center gap-1.5 px-gutter-md py-2 rounded-full font-label text-label-sm transition-colors duration-[140ms] ease-[var(--ease-state-change)] active:scale-95 ${appearance} ${className}`.trim()}
+      className={`inline-flex items-center justify-center gap-1.5 min-h-[36px] px-gutter-md py-2 rounded-full font-label text-label-sm transition-[transform,background-color,border-color,color] duration-[140ms] ease-[var(--ease-state-change)] active:scale-95 ${appearance} ${className}`.trim()}
       onClick={(e) => {
         triggerHaptic();
         onClick?.(e);

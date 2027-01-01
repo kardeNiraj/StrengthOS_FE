@@ -50,14 +50,14 @@ export function SegmentedTabs<T extends string>({
     <div
       role="tablist"
       aria-label={ariaLabel}
-      className={`relative grid items-center rounded-full liquid-glass-pill p-1 ${className}`.trim()}
+      className={`relative grid items-center rounded-full liquid-glass-pill p-1.5 ${className}`.trim()}
       style={{ gridTemplateColumns: `repeat(${count}, minmax(0, 1fr))` }}
     >
       <span
         ref={pillRef}
         aria-hidden="true"
-        style={{ width: `calc((100% - 8px) / ${count})` }}
-        className="pointer-events-none absolute top-1 bottom-1 left-1 rounded-full liquid-glass-blue"
+        style={{ width: `calc((100% - 12px) / ${count})` }}
+        className="pointer-events-none absolute top-1.5 bottom-1.5 left-1.5 rounded-full liquid-glass-blue"
       />
       {options.map((opt) => {
         const isActive = opt.value === value;
@@ -71,7 +71,7 @@ export function SegmentedTabs<T extends string>({
               triggerHaptic();
               onChange(opt.value);
             }}
-            className={`relative z-10 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full font-label text-label-sm whitespace-nowrap transition-colors duration-[140ms] ease-[var(--ease-state-change)] ${
+            className={`relative z-10 inline-flex items-center justify-center gap-1.5 min-h-[36px] px-3.5 py-2 rounded-full font-label text-label-sm whitespace-nowrap transition-[transform,color] duration-[140ms] ease-[var(--ease-state-change)] active:scale-[0.97] ${
               isActive
                 ? "text-light-on-primary"
                 : "text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface"
