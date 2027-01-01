@@ -1,3 +1,7 @@
+import { Capacitor } from "@capacitor/core";
+import { Haptics, ImpactStyle } from "@capacitor/haptics";
+import { StatusBar, Style } from "@capacitor/status-bar";
+
 /**
  * PulseLift Design Tokens — extracted from Stitch project 1952563523482543523.
  * Authoritative source: .stitch/tokens.json & .stitch/DESIGN.md
@@ -83,6 +87,12 @@ export function applyTheme(mode: ThemeMode): void {
     window.matchMedia("(prefers-color-scheme: dark)").matches;
   const isDark = mode === "dark" || (mode === "system" && prefersDark);
   root.classList.toggle("dark", isDark);
+
+  if (Capacitor.isNativePlatform()) {
+    void StatusBar.setStyle({
+      style: isDark ? Style.Dark : Style.Light,
+    }).catch(() => undefined);
+  }
 }
 
 export function setThemeMode(mode: ThemeMode): void {
@@ -123,9 +133,19 @@ export function setRestTimerSeconds(seconds: 60 | 90 | 120): void {
   window.localStorage.setItem(REST_TIMER_KEY, String(seconds));
 }
 
-/** Triggers subtle 8ms haptic feedback on supported mobile devices when enabled. */
+/** Triggers subtle haptic feedback on native iOS/Android or supported mobile browsers. */
 export function triggerHaptic(durationMs = 8): void {
   if (!getHapticsEnabled()) return;
+  if (Capacitor.isNativePlatform()) {
+    const style =
+      durationMs >= 16
+        ? ImpactStyle.Medium
+        : durationMs >= 10
+          ? ImpactStyle.Light
+          : ImpactStyle.Light;
+    void Haptics.impact({ style }).catch(() => undefined);
+    return;
+  }
   if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
     navigator.vibrate(durationMs);
   }

@@ -57,7 +57,7 @@ export function FloatingTabBar({ activeTab, tabs = DEFAULT_TABS }: FloatingTabBa
   return (
     <nav
       aria-label="Primary"
-      className="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-[358px] z-30 rounded-full liquid-glass p-1.5"
+      className="fixed bottom-[max(16px,env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-[358px] z-30 rounded-full liquid-glass p-1.5"
     >
       <div className="relative grid grid-cols-5 items-center">
         <span

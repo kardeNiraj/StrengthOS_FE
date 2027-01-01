@@ -80,7 +80,7 @@ export function StickyHeader({
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-30 liquid-glass border-x-0 border-t-0 rounded-none px-page-margin pt-4 pb-3 flex items-center justify-between gap-gutter-sm">
+    <header className="sticky top-0 z-30 liquid-glass border-x-0 border-t-0 rounded-none px-page-margin pt-[max(16px,env(safe-area-inset-top))] pb-3 flex items-center justify-between gap-gutter-sm">
       <h1 className="font-headline text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface truncate min-w-0">
         {title}
       </h1>
