@@ -82,14 +82,16 @@ export default function ExerciseLibraryPage() {
       activeTab="library"
       badge={`${total} exercises`}
     >
-      <InputField
-        label="Search exercises"
-        variant="search"
-        placeholder="Bench press, squat, curl..."
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
-        icon={<Icon name="search" size={20} />}
-      />
+      <div className="sticky top-[calc(49px+max(16px,env(safe-area-inset-top)))] z-20 -mx-page-margin px-page-margin py-2.5 -mt-2 bg-light-surface/88 dark:bg-dark-surface/88 backdrop-blur-xl border-b border-light-outline-variant/40 dark:border-dark-outline-variant/40">
+        <InputField
+          label="Search exercises"
+          variant="search"
+          placeholder="Bench press, squat, curl..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          icon={<Icon name="search" size={20} />}
+        />
+      </div>
 
       {/* Filter Chips */}
       <div className="flex flex-col gap-gutter-sm">

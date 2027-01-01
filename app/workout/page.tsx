@@ -313,7 +313,7 @@ export default function WorkoutSessionPage() {
                           weightKg: Number(e.target.value),
                         })
                       }
-                      className="w-full rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant px-2.5 py-1.5 font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:border-light-primary"
+                      className="w-full rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant px-2.5 py-1.5 font-mono text-[16px] leading-[22px] tabular-nums text-light-on-surface dark:text-dark-on-surface transition-[border-color,box-shadow] duration-[140ms] focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/20"
                     />
                     <input
                       type="number"
@@ -324,7 +324,7 @@ export default function WorkoutSessionPage() {
                           reps: Number(e.target.value),
                         })
                       }
-                      className="w-full rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant px-2.5 py-1.5 font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:border-light-primary"
+                      className="w-full rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant px-2.5 py-1.5 font-mono text-[16px] leading-[22px] tabular-nums text-light-on-surface dark:text-dark-on-surface transition-[border-color,box-shadow] duration-[140ms] focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/20"
                     />
                     <button
                       type="button"

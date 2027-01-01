@@ -36,8 +36,8 @@ export function Card({
   const gap = variant === "action" ? "gap-gutter-md" : variant === "interactive" ? "gap-gutter-xs" : "gap-gutter-sm";
   const interactive =
     variant === "interactive"
-      ? "transition-[transform,background-color,border-color] duration-[140ms] ease-[var(--ease-state-change)] hover:border-light-primary active:scale-[0.99] cursor-pointer"
-      : "";
+      ? "transition-[transform,background-color,border-color,box-shadow] duration-[140ms] ease-[var(--ease-state-change)] hover:border-light-primary active:scale-[0.99] cursor-pointer"
+      : "transition-[background-color,border-color,box-shadow] duration-[140ms] ease-[var(--ease-state-change)]";
 
   return (
     <article
